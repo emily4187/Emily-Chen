@@ -398,6 +398,10 @@ document.getElementById("encouragementButton")
 // =====================================
 
 const memoryTiles = [...document.querySelectorAll(".memory-tile")];
+console.log("Memory tiles found:", memoryTiles.length);
+console.log("Memory reset button:", document.getElementById("memoryReset"));
+console.log("Reaction start button:", document.getElementById("reactionStart"));
+console.log("Scramble button:", document.getElementById("scrambleCheck"));
 const memoryMovesDisplay = document.getElementById("memoryMoves");
 const memoryPairsDisplay = document.getElementById("memoryPairs");
 const memoryStatus = document.getElementById("memoryStatus");
