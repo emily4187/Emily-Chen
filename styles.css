@@ -1,44 +1,71 @@
 
+/* =====================================
+   1. VARIABLES & GENERAL STYLING
+===================================== */
+
 :root {
   --bg: #fcfaff;
-  --surface: #ffffff;
-  --surface2: #f2edfa;
-  --text: #373047;
-  --muted: #827990;
-  --purple: #9579c7;
-  --purple-dark: #71549e;
-  --pink: #e8b6d0;
-  --border: #e9e1f2;
-  --shadow: 0 10px 35px rgba(94, 69, 130, 0.08);
+  --bg-soft: #f5f0ff;
+  --card: #ffffff;
+  --text: #42394f;
+  --muted: #837991;
+  --purple: #a78bfa;
+  --purple-dark: #8565d5;
+  --pink: #f4b5d0;
+  --border: #e9e0f5;
+  --shadow: 0 8px 28px rgba(104, 76, 145, 0.09);
 }
 
 body.dark {
-  --bg: #191624;
-  --surface: #252033;
-  --surface2: #30283f;
-  --text: #f1eafa;
-  --muted: #b5a8c7;
-  --purple: #c1a6f2;
-  --purple-dark: #b79be8;
-  --pink: #e9b6d4;
-  --border: #403650;
-  --shadow: 0 10px 35px rgba(0,0,0,.2);
+  --bg: #191522;
+  --bg-soft: #241d30;
+  --card: #2c2439;
+  --text: #f4efff;
+  --muted: #c0b4d0;
+  --purple: #c1a8ff;
+  --purple-dark: #a78bfa;
+  --pink: #e8a6c8;
+  --border: #443653;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
   background: var(--bg);
   color: var(--text);
+  font-family: "DM Sans", sans-serif;
   line-height: 1.7;
-  transition: background .3s, color .3s;
+  transition: background 0.3s, color 0.3s;
   overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section {
+  position: relative;
+  z-index: 1;
 }
 
 #stars {
@@ -47,26 +74,12 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
 }
 
-h1, h2, h3 {
-  line-height: 1.3;
-}
-
-h1, .section-heading h2, footer h2 {
-  font-family: 'Playfair Display', serif;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
+/* =====================================
+   2. NAVIGATION
+===================================== */
 
 .navbar {
   position: sticky;
@@ -75,105 +88,120 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
-  padding: 15px 7%;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  backdrop-filter: blur(16px);
+  padding: 16px 8%;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
 }
 
 .logo {
+  font-family: "Playfair Display", serif;
+  font-size: 1.35rem;
   font-weight: 700;
-  font-size: 18px;
 }
 
 .logo span {
   color: var(--purple);
+  margin-left: 5px;
 }
 
 .navbar nav {
   display: flex;
-  align-items: center;
   gap: 25px;
 }
 
 .navbar nav a {
-  font-size: 13px;
+  font-size: 0.9rem;
   color: var(--muted);
-  transition: color .2s;
+  transition: color 0.2s;
 }
 
 .navbar nav a:hover {
-  color: var(--purple);
+  color: var(--purple-dark);
 }
 
 .theme-btn {
-  background: var(--surface2);
   border: 1px solid var(--border);
+  background: var(--card);
   color: var(--text);
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  font-size: 19px;
+  font-size: 1.1rem;
+  transition: transform 0.2s;
 }
 
+.theme-btn:hover {
+  transform: rotate(20deg);
+}
+
+/* =====================================
+   3. HERO SECTION
+===================================== */
+
 .hero {
-  min-height: 620px;
+  min-height: 650px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 50px;
-  padding: 90px 10%;
+  padding: 100px 12%;
+  gap: 60px;
 }
 
 .hero-content {
-  max-width: 620px;
+  max-width: 650px;
 }
 
-.eyebrow, .tag {
+.eyebrow {
   color: var(--purple-dark);
-  font-size: 11px;
-  font-weight: 700;
   letter-spacing: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 14px;
 }
 
 .hero h1 {
-  font-size: clamp(45px, 7vw, 75px);
-  margin: 18px 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  line-height: 1.2;
+  margin-bottom: 18px;
 }
 
 .gradient {
-  background: linear-gradient(120deg, #9678c8, #df9fbd);
+  background: linear-gradient(90deg, #a78bfa, #e6a5c7);
+  -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .hero h2 {
-  font-size: 21px;
+  font-size: 1.3rem;
   font-weight: 500;
-  margin-bottom: 16px;
+  color: var(--muted);
+  margin-bottom: 18px;
 }
 
 .hero-description {
+  max-width: 520px;
   color: var(--muted);
-  max-width: 500px;
+  margin-bottom: 25px;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
-  margin-top: 28px;
+  gap: 12px;
+  margin-bottom: 30px;
 }
 
 .button {
-  border: 0;
-  border-radius: 30px;
-  padding: 11px 22px;
-  font-size: 13px;
-  font-weight: 700;
   display: inline-block;
-  transition: transform .2s, box-shadow .2s;
+  border: none;
+  border-radius: 30px;
+  padding: 11px 23px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .button:hover {
@@ -181,97 +209,93 @@ button {
   box-shadow: var(--shadow);
 }
 
-.primary {
-  background: var(--purple);
+.button.primary {
+  background: linear-gradient(110deg, #a78bfa, #d4a1dc);
   color: white;
 }
 
-.secondary {
-  background: var(--surface2);
-  color: var(--text);
+.button.secondary {
+  background: var(--bg-soft);
+  color: var(--purple-dark);
   border: 1px solid var(--border);
 }
 
 .quick-facts {
   display: flex;
-  gap: 18px;
   flex-wrap: wrap;
-  margin-top: 30px;
+  gap: 18px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.85rem;
 }
 
 .hero-art {
-  width: 310px;
-  height: 310px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, #f2e7ff, #e6d9f5 60%, transparent 70%);
+  width: 300px;
+  height: 300px;
   position: relative;
   display: grid;
   place-items: center;
-}
-
-body.dark .hero-art {
-  background: radial-gradient(circle, #55416f, #30283f 60%, transparent 70%);
+  flex-shrink: 0;
 }
 
 .hero-emoji {
-  font-size: 110px;
+  font-size: 8rem;
   animation: float 4s ease-in-out infinite;
 }
 
 .orbit {
   position: absolute;
-  border: 1px dashed var(--purple);
+  border: 1px solid var(--border);
   border-radius: 50%;
 }
 
 .orbit-one {
-  width: 270px;
-  height: 180px;
-  transform: rotate(30deg);
+  width: 260px;
+  height: 260px;
 }
 
 .orbit-two {
-  width: 180px;
-  height: 270px;
-  transform: rotate(-30deg);
+  width: 330px;
+  height: 330px;
 }
 
 .floating {
   position: absolute;
   color: var(--purple);
-  font-size: 27px;
+  font-size: 2rem;
+  animation: float 3s ease-in-out infinite;
 }
 
-.f1 { top: 10px; right: 60px; }
-.f2 { bottom: 30px; left: 20px; }
-.f3 { top: 70px; left: 5px; }
-.f4 { bottom: 40px; right: 20px; }
+.f1 { top: 5px; right: 40px; }
+.f2 { top: 80px; left: 0; animation-delay: 0.5s; }
+.f3 { bottom: 30px; right: 5px; animation-delay: 1s; }
+.f4 { bottom: 0; left: 45px; animation-delay: 1.5s; }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
+  50% { transform: translateY(-12px); }
 }
 
+/* =====================================
+   4. SECTIONS & HEADINGS
+===================================== */
+
 .section {
-  padding: 95px 10%;
-  scroll-margin-top: 75px;
+  padding: 90px 10%;
 }
 
 .tinted {
-  background: var(--surface2);
+  background: var(--bg-soft);
 }
 
 .section-heading {
   text-align: center;
-  margin-bottom: 45px;
+  margin-bottom: 50px;
 }
 
 .section-heading h2 {
-  font-size: 40px;
-  margin: 10px 0;
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
 }
 
 .section-heading h2 span {
@@ -280,32 +304,49 @@ body.dark .hero-art {
 
 .section-heading > p:last-child {
   color: var(--muted);
-  font-size: 14px;
 }
+
+.subheading {
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  margin: 55px 0 25px;
+}
+
+/* =====================================
+   5. ABOUT
+===================================== */
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 22px;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
 }
 
-.about-card, .info-card, .feature-card, .award-card,
-.game-card, .piano-intro {
-  background: var(--surface);
+.about-card,
+.info-card,
+.feature-card,
+.timeline-item,
+.award-card,
+.game-card {
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 27px;
+  border-radius: 20px;
   box-shadow: var(--shadow);
 }
 
-.about-card h3, .info-card h3, .game-card h3 {
-  margin-bottom: 14px;
+.about-card {
+  padding: 30px;
+}
+
+.about-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
 }
 
 .about-card p {
   color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 13px;
+  margin-bottom: 15px;
 }
 
 .facts-card ul {
@@ -314,50 +355,70 @@ body.dark .hero-art {
 
 .facts-card li {
   padding: 7px 0;
-  color: var(--muted);
-  font-size: 14px;
+  border-bottom: 1px solid var(--border);
 }
+
+/* =====================================
+   6. SCIENCE
+===================================== */
 
 .feature-card {
   display: flex;
   gap: 25px;
-  align-items: flex-start;
-  max-width: 850px;
-  margin: 0 auto 25px;
+  padding: 35px;
+  margin-bottom: 25px;
 }
 
 .feature-icon {
-  font-size: 45px;
+  font-size: 3rem;
 }
 
 .feature-card h3 {
-  font-size: 23px;
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
   margin: 8px 0;
 }
 
 .feature-card h4 {
-  font-size: 14px;
   color: var(--purple-dark);
   margin-bottom: 12px;
 }
 
-.feature-card p, .info-card p, .timeline-item p {
+.feature-card p,
+.info-card p,
+.timeline-item p {
   color: var(--muted);
-  font-size: 14px;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--purple-dark);
+  background: var(--bg-soft);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 .two-cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  max-width: 850px;
-  margin: 25px auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.info-card {
+  padding: 28px;
 }
 
 .card-emoji {
-  font-size: 30px;
-  display: block;
-  margin-bottom: 12px;
+  font-size: 2rem;
+}
+
+.info-card h3 {
+  font-family: "Playfair Display", serif;
+  margin: 10px 0;
+  font-size: 1.3rem;
 }
 
 .tags {
@@ -368,99 +429,86 @@ body.dark .hero-art {
 }
 
 .tags span {
-  background: var(--surface2);
-  border-radius: 20px;
-  padding: 5px 12px;
+  background: var(--bg-soft);
   color: var(--purple-dark);
-  font-size: 11px;
-}
-
-.subheading {
-  text-align: center;
-  margin: 55px 0 28px;
-  font-size: 22px;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
 }
 
 .timeline {
-  max-width: 750px;
-  margin: auto;
-  border-left: 2px solid var(--purple);
-  padding-left: 27px;
+  display: grid;
+  gap: 18px;
 }
 
 .timeline-item {
-  position: relative;
-  margin-bottom: 35px;
+  padding: 25px;
+  display: flex;
+  gap: 15px;
 }
 
 .timeline-dot {
-  position: absolute;
-  left: -35px;
-  top: 7px;
-  width: 14px;
-  height: 14px;
-  background: var(--purple);
-  border: 3px solid var(--bg);
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
+  background: var(--purple);
+  margin-top: 9px;
+  flex-shrink: 0;
 }
 
 .timeline-item h3 {
   margin: 8px 0;
-  font-size: 18px;
+  font-family: "Playfair Display", serif;
 }
 
+/* =====================================
+   7. DANCE
+===================================== */
+
 .dance-intro {
-  max-width: 720px;
-  text-align: center;
+  max-width: 800px;
   margin: 0 auto 35px;
+  text-align: center;
   color: var(--muted);
-  font-size: 15px;
 }
 
 .dance-gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 18px;
 }
 
 .gallery-placeholder {
-  height: 210px;
-  border-radius: 17px;
-  background: linear-gradient(145deg, #eee2f8, #f6e8f0);
+  min-height: 170px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  color: #705a83;
-  font-size: 65px;
-  transition: transform .3s;
-}
-
-.gallery-placeholder:hover {
-  transform: scale(1.03);
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 3rem;
 }
 
 .gallery-placeholder span {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--muted);
 }
 
-.photo-note {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 12px;
-}
+/* =====================================
+   8. AWARDS
+===================================== */
 
 .award-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
+  gap: 18px;
 }
 
 .award-card {
-  text-align: center;
-  transition: transform .25s;
+  padding: 25px;
+  transition: transform 0.25s;
 }
 
 .award-card:hover {
@@ -468,77 +516,115 @@ body.dark .hero-art {
 }
 
 .award-card > span {
-  font-size: 30px;
+  font-size: 1.8rem;
 }
 
 .award-card h3 {
-  font-size: 15px;
-  margin: 12px 0 5px;
+  font-family: "Playfair Display", serif;
+  font-size: 1.05rem;
+  margin: 10px 0;
 }
 
 .award-card p {
-  font-size: 12px;
   color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
 }
 
 .award-card strong {
-  display: block;
-  margin-top: 12px;
   color: var(--purple-dark);
-  font-size: 13px;
+  font-size: 0.9rem;
 }
 
+/* =====================================
+   9. PIANO
+===================================== */
+
 .piano-intro {
-  max-width: 750px;
-  margin: auto;
   display: flex;
   align-items: center;
   gap: 25px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
 }
 
 .piano-symbol {
-  font-size: 75px;
+  font-size: 4rem;
   color: var(--purple);
+}
+
+.piano-intro h3 {
+  font-family: "Playfair Display", serif;
+  margin-bottom: 8px;
 }
 
 .piano-intro p {
   color: var(--muted);
-  font-size: 14px;
-  margin-top: 10px;
 }
+
+/* =====================================
+   10. FUN CORNER LAYOUT
+===================================== */
 
 .fun-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
+  align-items: stretch;
+}
+
+.game-card {
+  padding: 27px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(104, 76, 145, 0.13);
 }
 
 .game-card h3 {
-  font-size: 20px;
-  margin-top: 10px;
+  font-family: "Playfair Display", serif;
+  font-size: 1.35rem;
+  margin: 12px 0 5px;
 }
 
 .game-card > p {
-  font-size: 13px;
   color: var(--muted);
-  margin-bottom: 20px;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
 }
+
+.game-card .button {
+  margin-top: 12px;
+}
+
+/* =====================================
+   11. DRAWING STUDIO
+===================================== */
 
 .drawing-tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-  font-size: 11px;
+  margin: 12px 0;
 }
 
 .color-btn {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 2px solid transparent;
+  border: 2px solid white;
   outline: 1px solid var(--border);
+  background: var(--color, #a78bfa);
 }
 
 .color-btn[data-color="#a78bfa"] { background: #a78bfa; }
@@ -548,154 +634,349 @@ body.dark .hero-art {
 .color-btn[data-color="#333333"] { background: #333333; }
 
 .color-btn.active {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--purple-dark);
   outline-offset: 2px;
+}
+
+.drawing-tools label {
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 #drawingCanvas {
   width: 100%;
-  height: 220px;
+  height: auto;
   display: block;
-  border: 1px solid var(--border);
-  border-radius: 12px;
   background: white;
-  touch-action: none;
+  border: 1px solid var(--border);
+  border-radius: 14px;
   cursor: crosshair;
+  touch-action: none;
 }
 
 .drawing-actions {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
   margin-top: 12px;
 }
 
-.drawing-actions .button {
-  font-size: 11px;
-  padding: 9px 15px;
+/* =====================================
+   12. TIC TAC TOE
+===================================== */
+
+.game-status {
+  color: var(--purple-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 10px 0;
 }
 
 .tic-board {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 75px);
   gap: 7px;
-  max-width: 260px;
-  margin: 15px auto;
+  margin: 12px 0;
 }
 
 .tic-cell {
-  aspect-ratio: 1;
+  height: 75px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--surface2);
+  background: var(--bg-soft);
   color: var(--purple-dark);
-  font-size: 35px;
+  font-size: 2rem;
   font-weight: 700;
 }
 
-.tic-cell:hover {
-  background: var(--border);
+.tic-cell:hover:not(:disabled) {
+  background: #eee5ff;
 }
 
-.game-status {
-  text-align: center;
-  font-size: 13px;
-  color: var(--purple-dark);
-  min-height: 25px;
+.tic-cell:disabled {
+  cursor: default;
 }
 
-.game-card > .button {
-  display: block;
-  margin: 15px auto 0;
-}
+/* =====================================
+   13. FACTS & WISHES
+===================================== */
 
 .fact-display {
-  min-height: 105px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  background: var(--surface2);
-  border-radius: 14px;
-  padding: 18px;
-  color: var(--purple-dark);
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-}
-
-.wish-sky {
-  height: 105px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #55416f, #9579c7);
-  color: white;
-  font-size: 35px;
+  width: 100%;
+  min-height: 95px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  overflow: hidden;
+  text-align: center;
+  padding: 18px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  color: var(--purple-dark);
+  font-weight: 600;
+  margin: 10px 0;
 }
 
-footer {
-  padding: 65px 10%;
+.wish-sky {
+  width: 100%;
+  min-height: 95px;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--purple);
+  font-size: 2rem;
+  background: var(--bg-soft);
+  border-radius: 15px;
+  margin: 10px 0;
+}
+
+/* =====================================
+   14. MEMORY MATCH
+===================================== */
+
+.memory-stats {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 8px 0;
+}
+
+.memory-stats strong {
+  color: var(--purple-dark);
+}
+
+.memory-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(45px, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.memory-tile {
+  min-height: 58px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #eee5ff, #fceafa);
+  color: #7958ba;
+  font-size: 1.5rem;
+  font-weight: 700;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.memory-tile:hover {
+  transform: scale(1.04);
+}
+
+.memory-tile.matched {
+  background: #e4f3e9;
+  border-color: #b7d9c2;
+  cursor: default;
+}
+
+/* =====================================
+   15. REACTION TIME
+===================================== */
+
+.reaction-box {
+  width: 100%;
+  min-height: 135px;
+  border: 2px dashed var(--border);
+  border-radius: 18px;
+  background: var(--bg-soft);
+  color: var(--purple-dark);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 10px 0;
+  transition: background 0.2s;
+}
+
+.reaction-box.waiting {
+  background: #f6d9a8;
+  color: #76501e;
+}
+
+.reaction-box.go {
+  background: #a8e5b7;
+  color: #245b35;
+}
+
+/* =====================================
+   16. WORD SCRAMBLE & INPUTS
+===================================== */
+
+.scramble-word {
+  width: 100%;
   text-align: center;
-  background: var(--surface2);
+  padding: 18px;
+  border-radius: 15px;
+  background: var(--bg-soft);
+  color: var(--purple-dark);
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 5px;
+  margin: 10px 0;
+}
+
+.game-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  background: var(--bg-soft);
+  color: var(--text);
+  margin: 8px 0;
+}
+
+.game-input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+}
+
+.game-input::placeholder {
+  color: var(--muted);
+}
+
+/* =====================================
+   17. ROCK PAPER SCISSORS
+===================================== */
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.choice-btn {
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-soft);
+  color: var(--text);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.choice-btn:hover {
+  transform: translateY(-3px);
+  background: #eee5ff;
+}
+
+#rpsScore {
+  color: var(--purple-dark);
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+/* =====================================
+   18. COLOR SEQUENCE
+===================================== */
+
+.color-sequence-board {
+  display: grid;
+  grid-template-columns: repeat(2, 85px);
+  gap: 10px;
+  margin: 15px auto;
+  align-self: center;
+}
+
+.sequence-btn {
+  width: 85px;
+  height: 85px;
+  border: 3px solid rgba(255,255,255,0.8);
+  border-radius: 18px;
+  opacity: 0.8;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.sequence-btn[data-color="pink"] { background: #f4a6c1; }
+.sequence-btn[data-color="purple"] { background: #a78bfa; }
+.sequence-btn[data-color="blue"] { background: #82b6e8; }
+.sequence-btn[data-color="green"] { background: #82b89b; }
+
+.sequence-btn.active {
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.4);
+}
+
+/* =====================================
+   19. CLICK CHALLENGE
+===================================== */
+
+#clickCount {
+  font-size: 2.5rem;
+  letter-spacing: 0;
+}
+
+#clickTarget {
+  width: 100%;
+  margin-top: 10px;
+}
+
+#clickTarget:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   20. FOOTER
+===================================== */
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 75px 20px 35px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
 }
 
 .footer-star {
-  font-size: 45px;
+  font-size: 2.5rem;
   color: var(--purple);
 }
 
 footer h2 {
-  margin: 12px 0;
-  font-size: 32px;
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin: 10px 0;
 }
 
 footer p {
   color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 footer .copyright {
-  margin-top: 40px;
+  font-size: 0.8rem;
+  margin-top: 30px;
   margin-bottom: 0;
-  font-size: 11px;
 }
 
-@media(max-width: 850px) {
-  .navbar {
-    padding: 12px 5%;
-  }
+/* =====================================
+   21. RESPONSIVE DESIGN
+===================================== */
 
-  .navbar nav {
-    gap: 12px;
-  }
-
-  .navbar nav a {
-    font-size: 11px;
-  }
-
+@media (max-width: 900px) {
   .hero {
-    padding: 65px 7%;
+    padding: 80px 7%;
+    gap: 30px;
   }
 
   .hero-art {
-    width: 220px;
-    height: 220px;
+    transform: scale(0.8);
   }
 
-  .hero-emoji {
-    font-size: 80px;
-  }
-
-  .orbit-one {
-    width: 200px;
-    height: 140px;
-  }
-
-  .orbit-two {
-    width: 140px;
-    height: 200px;
+  .award-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .section {
@@ -703,57 +984,90 @@ footer .copyright {
   }
 }
 
-@media(max-width: 600px) {
+@media (max-width: 650px) {
   .navbar {
+    padding: 12px 5%;
     flex-wrap: wrap;
+    gap: 10px;
   }
 
   .navbar nav {
     order: 3;
     width: 100%;
     overflow-x: auto;
-    padding-bottom: 5px;
+    gap: 18px;
+    padding: 5px 0;
+  }
+
+  .navbar nav a {
+    white-space: nowrap;
   }
 
   .hero {
     flex-direction: column;
     text-align: center;
+    padding: 75px 7%;
   }
 
-  .hero-buttons, .quick-facts {
+  .hero-buttons,
+  .quick-facts {
     justify-content: center;
   }
 
   .hero-art {
-    margin-top: 10px;
+    margin-top: 20px;
+    transform: scale(0.75);
   }
 
-  .about-grid, .two-cards, .fun-grid {
+  .about-grid,
+  .two-cards,
+  .fun-grid {
     grid-template-columns: 1fr;
   }
 
   .award-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
 
   .dance-gallery {
     grid-template-columns: 1fr;
   }
 
-  .gallery-placeholder {
-    height: 170px;
-  }
-
-  .feature-card {
-    flex-direction: column;
-  }
-
+  .feature-card,
   .piano-intro {
     flex-direction: column;
-    text-align: center;
+  }
+
+  .section {
+    padding: 65px 6%;
   }
 
   .section-heading h2 {
-    font-size: 32px;
+    font-size: 2rem;
+  }
+
+  .game-card {
+    padding: 22px;
+  }
+}
+
+/* =====================================
+   22. ACCESSIBILITY
+===================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

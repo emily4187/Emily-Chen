@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A personal portfolio exploring science, dance, music, and creativity.">
-  <title>Emily Chen ✿</title>
+  <title>A Little Portfolio ✿</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
   <canvas id="stars"></canvas>
 
   <header class="navbar">
-    <a href="#home" class="logo">About Me<span>✿</span></a>
+    <a href="#home" class="logo">My Little Space<span>✿</span></a>
     <nav>
       <a href="#about">About</a>
       <a href="#science">Science</a>
@@ -32,7 +32,7 @@
     <section id="home" class="hero">
       <div class="hero-content">
         <p class="eyebrow">WELCOME TO MY CORNER OF THE INTERNET ✧</p>
-        <h1>Hi, I'm <span class="gradient">Emily Chen</span>!</h1>
+        <h1>Hi, I'm <span class="gradient">Emily Chen!</span></h1>
         <h2>Curious about the world, one little discovery at a time.</h2>
         <p class="hero-description">
           A student who loves exploring science, expressing herself
@@ -90,8 +90,8 @@
           <ul>
             <li>🐼 I love pandas.</li>
             <li>💜 Lavender is my favorite color.</li>
-            <li>🇯🇵 I love Japan and want to explore Tokyo.</li>
-            <li>🍵 Matcha desserts are a favorite.</li>
+            <li>🌙 I love exploring new places and ideas.</li>
+            <li>🍵 I enjoy trying new desserts.</li>
             <li>🍣 Always happy with sushi or ramen.</li>
             <li>📚 I enjoy reading and journaling.</li>
           </ul>
@@ -111,7 +111,7 @@
         <div class="feature-icon">🧪</div>
         <div>
           <span class="tag">SUMMER 2026</span>
-          <h3>UCLA COSMOS</h3>
+          <h3>Summer Research Program</h3>
           <h4>Cluster 7 — Revealing Molecular Structure</h4>
           <p>
             Explored molecular structure, analytical chemistry,
@@ -154,13 +154,11 @@
           <span class="timeline-dot"></span>
           <div>
             <span class="tag">CO-FOUNDER & VICE PRESIDENT</span>
-            <h3>SCOPE — STEM Community Outreach, Presentation, and Education</h3>
+            <h3>STEM Education & Outreach</h3>
             <p>
-              Co-founded a nonprofit STEM education organization
-              with five chapters. Help develop educational magazines,
+              Help develop educational magazines,
               videos, presentations, and hands-on activities that
               make science accessible to elementary school students.
-              Also serve as San Diego Chapter Lead.
             </p>
           </div>
         </article>
@@ -169,7 +167,7 @@
           <span class="timeline-dot"></span>
           <div>
             <span class="tag">VICE PRESIDENT</span>
-            <h3>AYLUS San Diego</h3>
+            <h3>Community Service & Tutoring</h3>
             <p>
               Coordinate volunteers, organize service initiatives,
               and support a one-on-one online tutoring program
@@ -182,7 +180,7 @@
           <span class="timeline-dot"></span>
           <div>
             <span class="tag">VOLUNTEER</span>
-            <h3>Scripps Memorial Hospital — La Jolla</h3>
+            <h3>Healthcare Volunteering</h3>
             <p>
               Volunteering in a hospital environment to support
               patients and contribute to the community while
@@ -216,7 +214,6 @@
         <div class="gallery-placeholder">🌸<span>Chinese Folkloric</span></div>
         <div class="gallery-placeholder">🩰<span>Ballet</span></div>
       </div>
-      <p class="photo-note">Replace these placeholders with your own dance photos!</p>
 
       <h3 class="subheading">Competition Highlights</h3>
       <div class="award-grid">
@@ -240,7 +237,7 @@
         </article>
         <article class="award-card">
           <span>✨</span>
-          <h3>YAGP</h3>
+          <h3>YAGP Finals</h3>
           <p>2025 · Small Group</p>
           <strong>Top 12</strong>
         </article>
@@ -254,6 +251,12 @@
           <span>🥇</span>
           <h3>Energy National Dance Competition</h3>
           <p>2026 · Division 3</p>
+          <strong>Top 1</strong>
+        </article>
+        <article class="award-card">
+          <span>🥇</span>
+          <h3>24 Seven Dance Convention</h3>
+          <p>2026</p>
           <strong>Top 1</strong>
         </article>
         <article class="award-card">
@@ -389,7 +392,7 @@
           <h3>Random fact generator 💭</h3>
           <p>Click to discover a random little fact about me.</p>
           <div class="fact-display" id="randomFact">
-            I have been dancing for over 10 years!
+            A little curiosity can lead to a big discovery. ✨
           </div>
           <button id="factButton" class="button primary">Another fact ✨</button>
         </article>
@@ -401,6 +404,129 @@
           <p>Click the button to fill your sky with stars.</p>
           <div class="wish-sky" id="wishSky">☾</div>
           <button id="wishButton" class="button primary">Make a wish!</button>
+        </article>
+
+        <!-- ENCOURAGEMENT -->
+        <article class="game-card">
+          <span class="tag">A LITTLE REMINDER</span>
+          <h3>Words to keep 💜</h3>
+          <p>Whenever you need a little boost, tap for a reminder.</p>
+          <div class="fact-display" id="encouragementText" aria-live="polite">
+            You don't have to have everything figured out to keep growing.
+          </div>
+          <button id="encouragementButton" class="button primary">A little encouragement ✨</button>
+        </article>
+
+        <!-- GAME 1: MEMORY MATCH -->
+        <article class="game-card">
+          <span class="tag">MEMORY GAME 01</span>
+          <h3>Memory Match 🧠</h3>
+          <p>Find all the matching pairs. Try to remember where each symbol is!</p>
+          <div class="memory-stats">
+            <span>Moves: <strong id="memoryMoves">0</strong></span>
+            <span>Pairs: <strong id="memoryPairs">0</strong>/6</span>
+          </div>
+          <div class="memory-board" id="memoryBoard" aria-label="Memory match game board">
+            <button class="memory-tile" data-card="0">?</button>
+            <button class="memory-tile" data-card="1">?</button>
+            <button class="memory-tile" data-card="2">?</button>
+            <button class="memory-tile" data-card="3">?</button>
+            <button class="memory-tile" data-card="4">?</button>
+            <button class="memory-tile" data-card="5">?</button>
+            <button class="memory-tile" data-card="6">?</button>
+            <button class="memory-tile" data-card="7">?</button>
+            <button class="memory-tile" data-card="8">?</button>
+            <button class="memory-tile" data-card="9">?</button>
+            <button class="memory-tile" data-card="10">?</button>
+            <button class="memory-tile" data-card="11">?</button>
+          </div>
+          <p id="memoryStatus" class="game-status">Find the matching pairs!</p>
+          <button id="memoryReset" class="button secondary">Restart ↻</button>
+        </article>
+
+        <!-- GAME 2: REACTION TIME -->
+        <article class="game-card">
+          <span class="tag">MINI GAME 02</span>
+          <h3>Reaction Time ⚡</h3>
+          <p>Wait for the box to turn green, then click as quickly as you can.</p>
+          <button id="reactionBox" class="reaction-box">Press start, then wait...</button>
+          <p id="reactionStatus" class="game-status">Ready?</p>
+          <button id="reactionStart" class="button primary">Start</button>
+        </article>
+
+        <!-- GAME 3: WORD SCRAMBLE -->
+        <article class="game-card">
+          <span class="tag">MINI GAME 03</span>
+          <h3>Word Scramble 🔤</h3>
+          <p>Unscramble the letters to reveal the hidden word.</p>
+          <div class="scramble-word" id="scrambleWord">R U P P L E</div>
+          <input id="scrambleInput" class="game-input" type="text" placeholder="Your guess..." autocomplete="off">
+          <p id="scrambleStatus" class="game-status">Hint: a soft color 💜</p>
+          <button id="scrambleCheck" class="button primary">Check answer</button>
+          <button id="scrambleNext" class="button secondary">New word ↻</button>
+        </article>
+
+        <!-- GAME 4: GUESS THE NUMBER -->
+        <article class="game-card">
+          <span class="tag">MINI GAME 04</span>
+          <h3>Guess the Number 🔢</h3>
+          <p>I'm thinking of a number from 1 to 50. Can you guess it?</p>
+          <input id="numberGuessInput" class="game-input" type="number" min="1" max="50" placeholder="Enter 1–50">
+          <p id="numberGuessStatus" class="game-status">You have 7 tries. Good luck!</p>
+          <button id="numberGuessButton" class="button primary">Guess</button>
+          <button id="numberGuessReset" class="button secondary">New number ↻</button>
+        </article>
+
+        <!-- GAME 5: ROCK PAPER SCISSORS -->
+        <article class="game-card">
+          <span class="tag">MINI GAME 05</span>
+          <h3>Rock, Paper, Scissors ✊</h3>
+          <p>Pick one and see if you can beat the computer.</p>
+          <div class="choice-row">
+            <button class="choice-btn" data-choice="rock">✊ Rock</button>
+            <button class="choice-btn" data-choice="paper">✋ Paper</button>
+            <button class="choice-btn" data-choice="scissors">✌️ Scissors</button>
+          </div>
+          <p id="rpsStatus" class="game-status">Make your choice!</p>
+          <p id="rpsScore">You: 0 · Computer: 0</p>
+        </article>
+
+        <!-- GAME 6: QUICK MATH -->
+        <article class="game-card">
+          <span class="tag">MINI GAME 06</span>
+          <h3>Quick Math ➕</h3>
+          <p>Answer as many quick questions as you can.</p>
+          <div class="scramble-word" id="mathQuestion">7 + 5 = ?</div>
+          <input id="mathAnswer" class="game-input" type="number" placeholder="Your answer">
+          <p id="mathStatus" class="game-status">Score: 0</p>
+          <button id="mathSubmit" class="button primary">Submit</button>
+          <button id="mathNew" class="button secondary">New question ↻</button>
+        </article>
+
+        <!-- GAME 7: COLOR SEQUENCE -->
+        <article class="game-card">
+          <span class="tag">MINI GAME 07</span>
+          <h3>Color Sequence 🌈</h3>
+          <p>Watch the sequence, then repeat it in the same order.</p>
+          <div class="color-sequence-board" id="colorSequenceBoard">
+            <button class="sequence-btn" data-color="pink" aria-label="Pink"></button>
+            <button class="sequence-btn" data-color="purple" aria-label="Purple"></button>
+            <button class="sequence-btn" data-color="blue" aria-label="Blue"></button>
+            <button class="sequence-btn" data-color="green" aria-label="Green"></button>
+          </div>
+          <p id="sequenceStatus" class="game-status">Press start to play!</p>
+          <button id="sequenceStart" class="button primary">Start sequence</button>
+        </article>
+
+        <!-- GAME 8: CLICK CHALLENGE -->
+        <article class="game-card">
+          <span class="tag">MINI GAME 08</span>
+          <h3>Click Challenge 🖱️</h3>
+          <p>How many times can you click in 10 seconds?</p>
+          <div class="scramble-word" id="clickCount">0</div>
+          <p id="clickStatus" class="game-status">Press start when you're ready.</p>
+          <button id="clickStart" class="button primary">Start 10 seconds</button>
+          <button id="clickTarget" class="button secondary" disabled>Click me!</button>
         </article>
 
       </div>
