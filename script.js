@@ -392,13 +392,12 @@ document.getElementById("encouragementButton")
   });
 
 
+
 // =====================================
 // 8. MEMORY MATCH
 // =====================================
 
-const memoryBoard = document.getElementById("memoryBoard");
 const memoryTiles = [...document.querySelectorAll(".memory-tile")];
-
 const memoryMovesDisplay = document.getElementById("memoryMoves");
 const memoryPairsDisplay = document.getElementById("memoryPairs");
 const memoryStatus = document.getElementById("memoryStatus");
@@ -411,26 +410,32 @@ let memoryMoves = 0;
 let matchedPairs = 0;
 let memoryLocked = false;
 
-function shuffle(array) {
-  return [...array].sort(() => Math.random() - 0.5);
+function shuffleArray(array) {
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
 }
 
 function startMemoryGame() {
-  memoryCards = shuffle([...memorySymbols, ...memorySymbols]);
+  memoryCards = shuffleArray([...memorySymbols, ...memorySymbols]);
   flippedCards = [];
   memoryMoves = 0;
   matchedPairs = 0;
   memoryLocked = false;
 
-  if (memoryMovesDisplay) memoryMovesDisplay.textContent = "0";
-  if (memoryPairsDisplay) memoryPairsDisplay.textContent = "0";
-  if (memoryStatus) memoryStatus.textContent = "Find the matching pairs!";
+  memoryMovesDisplay.textContent = "0";
+  memoryPairsDisplay.textContent = "0";
+  memoryStatus.textContent = "Find the matching pairs!";
 
-  memoryTiles.forEach((tile, index) => {
+  memoryTiles.forEach(tile => {
     tile.textContent = "?";
     tile.classList.remove("matched");
     tile.disabled = false;
-    tile.dataset.symbol = memoryCards[index];
   });
 }
 
@@ -447,39 +452,37 @@ memoryTiles.forEach(tile => {
     tile.textContent = memoryCards[index];
     flippedCards.push(tile);
 
-    if (flippedCards.length === 2) {
-      memoryMoves++;
-      if (memoryMovesDisplay) {
-        memoryMovesDisplay.textContent = memoryMoves;
+    if (flippedCards.length !== 2) return;
+
+    memoryMoves++;
+    memoryMovesDisplay.textContent = memoryMoves;
+
+    const [first, second] = flippedCards;
+
+    if (first.textContent === second.textContent) {
+      first.classList.add("matched");
+      second.classList.add("matched");
+
+      first.disabled = true;
+      second.disabled = true;
+
+      matchedPairs++;
+      memoryPairsDisplay.textContent = matchedPairs;
+      flippedCards = [];
+
+      if (matchedPairs === 6) {
+        memoryStatus.textContent =
+          `You found all the pairs in ${memoryMoves} moves! 🎉`;
       }
+    } else {
+      memoryLocked = true;
 
-      const [first, second] = flippedCards;
-
-      if (first.textContent === second.textContent) {
-        first.classList.add("matched");
-        second.classList.add("matched");
-        matchedPairs++;
-
-        if (memoryPairsDisplay) {
-          memoryPairsDisplay.textContent = matchedPairs;
-        }
-
+      setTimeout(() => {
+        first.textContent = "?";
+        second.textContent = "?";
         flippedCards = [];
-
-        if (matchedPairs === 6 && memoryStatus) {
-          memoryStatus.textContent =
-            `You found every pair in ${memoryMoves} moves! 🎉`;
-        }
-      } else {
-        memoryLocked = true;
-
-        setTimeout(() => {
-          first.textContent = "?";
-          second.textContent = "?";
-          flippedCards = [];
-          memoryLocked = false;
-        }, 850);
-      }
+        memoryLocked = false;
+      }, 900);
     }
   });
 });
@@ -487,11 +490,13 @@ memoryTiles.forEach(tile => {
 document.getElementById("memoryReset")
   ?.addEventListener("click", startMemoryGame);
 
-if (memoryBoard) startMemoryGame();
+if (memoryTiles.length === 12) {
+  startMemoryGame();
+}
 
 
 // =====================================
-// 9. REACTION TIME GAME
+// 9. REACTION TIME
 // =====================================
 
 const reactionBox = document.getElementById("reactionBox");
@@ -506,13 +511,12 @@ reactionStart?.addEventListener("click", () => {
   clearTimeout(reactionTimeout);
 
   reactionState = "waiting";
+  reactionStart.disabled = true;
 
   reactionBox.classList.remove("go");
   reactionBox.classList.add("waiting");
   reactionBox.textContent = "Wait for green...";
   reactionStatus.textContent = "Don't click yet!";
-
-  reactionStart.disabled = true;
 
   reactionTimeout = setTimeout(() => {
     reactionState = "go";
@@ -521,7 +525,7 @@ reactionStart?.addEventListener("click", () => {
     reactionBox.classList.remove("waiting");
     reactionBox.classList.add("go");
     reactionBox.textContent = "CLICK NOW!";
-    reactionStatus.textContent = "Go go go!";
+    reactionStatus.textContent = "Go! Go! Go!";
   }, 1500 + Math.random() * 3000);
 });
 
@@ -534,17 +538,16 @@ reactionBox?.addEventListener("click", () => {
     reactionBox.textContent = "Too early!";
     reactionStatus.textContent = "Wait until the box turns green.";
     reactionStart.disabled = false;
+
   } else if (reactionState === "go") {
-    const elapsed = Math.round(performance.now() - reactionStartTime);
+    const time = Math.round(performance.now() - reactionStartTime);
 
     reactionState = "idle";
     reactionBox.classList.remove("go");
-    reactionBox.textContent = `${elapsed} ms`;
+    reactionBox.textContent = `${time} ms`;
 
     reactionStatus.textContent =
-      elapsed < 250
-        ? "Amazing reflexes! ⚡"
-        : "Nice reaction! Try again.";
+      time < 250 ? "Amazing reflexes! ⚡" : "Nice reaction! Try again!";
 
     reactionStart.disabled = false;
   }
@@ -572,39 +575,50 @@ const scrambleStatus = document.getElementById("scrambleStatus");
 
 let currentScramble;
 
+function createScrambledWord(word) {
+  let letters = shuffleArray(word.split("")).join("");
+
+  // Make sure the scrambled word isn't accidentally unchanged.
+  if (letters === word) {
+    letters = letters.slice(1) + letters[0];
+  }
+
+  return letters;
+}
+
 function newScramble() {
   currentScramble =
     scrambleWords[Math.floor(Math.random() * scrambleWords.length)];
 
-  let scrambled = currentScramble.word;
-
-  while (scrambled === currentScramble.word) {
-    scrambled = shuffle(currentScramble.word.split("")).join("");
-  }
+  const scrambled = createScrambledWord(currentScramble.word);
 
   scrambleWord.textContent = scrambled.split("").join(" ");
   scrambleInput.value = "";
   scrambleStatus.textContent = `Hint: ${currentScramble.hint}`;
 }
 
-document.getElementById("scrambleCheck")?.addEventListener("click", () => {
-  if (!currentScramble) return;
+document.getElementById("scrambleCheck")
+  ?.addEventListener("click", () => {
+    const answer = scrambleInput.value.trim().toUpperCase();
 
-  const answer = scrambleInput.value.trim().toUpperCase();
+    if (!answer) {
+      scrambleStatus.textContent = "Type your guess first!";
+      return;
+    }
 
-  if (answer === currentScramble.word) {
-    scrambleStatus.textContent = "Correct! You got it! 🎉";
-  } else {
-    scrambleStatus.textContent = "Not quite! Try again. 💜";
-  }
-});
+    if (answer === currentScramble.word) {
+      scrambleStatus.textContent = "Correct! You got it! 🎉";
+    } else {
+      scrambleStatus.textContent = "Not quite! Try again. 💜";
+    }
+  });
 
 document.getElementById("scrambleNext")
   ?.addEventListener("click", newScramble);
 
 scrambleInput?.addEventListener("keydown", event => {
   if (event.key === "Enter") {
-    document.getElementById("scrambleCheck")?.click();
+    document.getElementById("scrambleCheck").click();
   }
 });
 
@@ -617,69 +631,67 @@ if (scrambleWord) newScramble();
 
 const numberGuessInput = document.getElementById("numberGuessInput");
 const numberGuessStatus = document.getElementById("numberGuessStatus");
+const numberGuessButton = document.getElementById("numberGuessButton");
 
 let secretNumber;
 let numberTries;
-let numberFinished;
+let numberFinished = false;
 
 function startNumberGame() {
   secretNumber = Math.floor(Math.random() * 50) + 1;
   numberTries = 7;
   numberFinished = false;
 
-  if (numberGuessInput) {
-    numberGuessInput.value = "";
-    numberGuessInput.disabled = false;
-  }
+  numberGuessInput.value = "";
+  numberGuessInput.disabled = false;
+  numberGuessButton.disabled = false;
 
-  if (numberGuessStatus) {
-    numberGuessStatus.textContent = "You have 7 tries. Good luck!";
-  }
-
-  document.getElementById("numberGuessButton").disabled = false;
+  numberGuessStatus.textContent = "You have 7 tries. Good luck!";
 }
 
-document.getElementById("numberGuessButton")
-  ?.addEventListener("click", () => {
-    if (numberFinished) return;
+numberGuessButton?.addEventListener("click", () => {
+  if (numberFinished) return;
 
-    const guess = Number(numberGuessInput.value);
+  const guess = Number(numberGuessInput.value);
 
-    if (
-      !Number.isInteger(guess) ||
-      guess < 1 ||
-      guess > 50
-    ) {
-      numberGuessStatus.textContent = "Enter a whole number from 1 to 50!";
-      return;
-    }
+  if (
+    numberGuessInput.value.trim() === "" ||
+    !Number.isInteger(guess) ||
+    guess < 1 ||
+    guess > 50
+  ) {
+    numberGuessStatus.textContent = "Enter a whole number from 1 to 50!";
+    return;
+  }
 
-    numberTries--;
+  numberTries--;
 
-    if (guess === secretNumber) {
-      numberGuessStatus.textContent = "You got it! Amazing! 🎉";
-      numberFinished = true;
-    } else if (numberTries === 0) {
-      numberGuessStatus.textContent =
-        `Out of tries! The number was ${secretNumber}.`;
-      numberFinished = true;
-    } else {
-      numberGuessStatus.textContent =
-        guess < secretNumber
-          ? `Too low! ${numberTries} tries left.`
-          : `Too high! ${numberTries} tries left.`;
-    }
+  if (guess === secretNumber) {
+    numberGuessStatus.textContent = "You got it! Amazing! 🎉";
+    numberFinished = true;
 
-    if (numberFinished) {
-      numberGuessInput.disabled = true;
-      document.getElementById("numberGuessButton").disabled = true;
-    }
-  });
+  } else if (numberTries === 0) {
+    numberGuessStatus.textContent =
+      `Out of tries! The number was ${secretNumber}.`;
+    numberFinished = true;
+
+  } else if (guess < secretNumber) {
+    numberGuessStatus.textContent =
+      `Too low! ${numberTries} tries left.`;
+
+  } else {
+    numberGuessStatus.textContent =
+      `Too high! ${numberTries} tries left.`;
+  }
+
+  if (numberFinished) {
+    numberGuessInput.disabled = true;
+    numberGuessButton.disabled = true;
+  }
+});
 
 numberGuessInput?.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    document.getElementById("numberGuessButton")?.click();
-  }
+  if (event.key === "Enter") numberGuessButton.click();
 });
 
 document.getElementById("numberGuessReset")
@@ -707,17 +719,22 @@ document.querySelectorAll(".choice-btn").forEach(button => {
       choices[Math.floor(Math.random() * choices.length)];
 
     if (player === computer) {
-      rpsStatus.textContent = `Both chose ${player}. It's a tie! 🤝`;
+      rpsStatus.textContent =
+        `You both chose ${player}. It's a tie! 🤝`;
+
     } else if (
       (player === "rock" && computer === "scissors") ||
       (player === "paper" && computer === "rock") ||
       (player === "scissors" && computer === "paper")
     ) {
       playerScore++;
-      rpsStatus.textContent = `You chose ${player}, computer chose ${computer}. You win! 🎉`;
+      rpsStatus.textContent =
+        `You chose ${player}, computer chose ${computer}. You win! 🎉`;
+
     } else {
       computerScore++;
-      rpsStatus.textContent = `You chose ${player}, computer chose ${computer}. Computer wins!`;
+      rpsStatus.textContent =
+        `You chose ${player}, computer chose ${computer}. Computer wins!`;
     }
 
     rpsScore.textContent =
@@ -780,7 +797,7 @@ document.getElementById("mathNew")
 
 mathAnswer?.addEventListener("keydown", event => {
   if (event.key === "Enter") {
-    document.getElementById("mathSubmit")?.click();
+    document.getElementById("mathSubmit").click();
   }
 });
 
@@ -788,7 +805,7 @@ if (mathQuestion) newMathQuestion();
 
 
 // =====================================
-// 14. COLOR SEQUENCE GAME
+// 14. COLOR SEQUENCE
 // =====================================
 
 const sequenceButtons = [
@@ -803,6 +820,13 @@ const sequenceColors = ["pink", "purple", "blue", "green"];
 let colorSequence = [];
 let sequencePlayerIndex = 0;
 let sequenceActive = false;
+let sequenceRound = 0;
+let sequenceTimers = [];
+
+function clearSequenceTimers() {
+  sequenceTimers.forEach(timer => clearTimeout(timer));
+  sequenceTimers = [];
+}
 
 function flashColor(color) {
   const button = sequenceButtons.find(
@@ -813,9 +837,11 @@ function flashColor(color) {
 
   button.classList.add("active");
 
-  setTimeout(() => {
+  const timer = setTimeout(() => {
     button.classList.remove("active");
-  }, 400);
+  }, 350);
+
+  sequenceTimers.push(timer);
 }
 
 function showSequence() {
@@ -825,23 +851,21 @@ function showSequence() {
   sequenceStatus.textContent = "Watch carefully...";
 
   colorSequence.forEach((color, index) => {
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       flashColor(color);
 
       if (index === colorSequence.length - 1) {
-        setTimeout(() => {
+        const finalTimer = setTimeout(() => {
           sequenceActive = true;
           sequenceStatus.textContent = "Your turn! Repeat the sequence.";
-        }, 500);
-      }
-    }, index * 700);
-  });
-}
+        }, 450);
 
-function startSequenceGame() {
-  colorSequence = [];
-  sequenceStatus.textContent = "Watch the colors!";
-  addSequenceColor();
+        sequenceTimers.push(finalTimer);
+      }
+    }, index * 750);
+
+    sequenceTimers.push(timer);
+  });
 }
 
 function addSequenceColor() {
@@ -849,7 +873,20 @@ function addSequenceColor() {
     sequenceColors[Math.floor(Math.random() * sequenceColors.length)]
   );
 
+  sequenceRound = colorSequence.length;
   showSequence();
+}
+
+function startSequenceGame() {
+  clearSequenceTimers();
+
+  sequenceButtons.forEach(button => button.classList.remove("active"));
+
+  colorSequence = [];
+  sequenceRound = 0;
+  sequenceStatus.textContent = "Watch the colors!";
+
+  addSequenceColor();
 }
 
 sequenceButtons.forEach(button => {
@@ -862,7 +899,7 @@ sequenceButtons.forEach(button => {
     if (chosen !== colorSequence[sequencePlayerIndex]) {
       sequenceActive = false;
       sequenceStatus.textContent =
-        `Oops! You reached level ${colorSequence.length - 1}. Try again!`;
+        `Game over! You reached level ${sequenceRound - 1}. Try again!`;
       return;
     }
 
@@ -872,7 +909,8 @@ sequenceButtons.forEach(button => {
       sequenceActive = false;
       sequenceStatus.textContent = "Correct! Next level! 🌟";
 
-      setTimeout(addSequenceColor, 900);
+      const timer = setTimeout(addSequenceColor, 900);
+      sequenceTimers.push(timer);
     }
   });
 });
@@ -891,7 +929,7 @@ const clickTarget = document.getElementById("clickTarget");
 
 let clicks = 0;
 let clickTimeLeft = 10;
-let clickTimer;
+let clickTimer = null;
 let clickGameActive = false;
 
 clickStart?.addEventListener("click", () => {
@@ -934,7 +972,7 @@ clickTarget?.addEventListener("click", () => {
 
 
 // =====================================
-// 16. SCROLL REVEAL ANIMATIONS
+// 16. SCROLL REVEAL
 // =====================================
 
 const revealItems = document.querySelectorAll(
