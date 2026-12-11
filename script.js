@@ -1183,20 +1183,14 @@ allPlanets.forEach((planet) => {
 
     const message = planet.dataset.message;
 
-    // Same planet clicked twice: hide message
-    if (
-      messageBox.style.display === "block" &&
-      messageBox.dataset.activePlanet === message
-    ) {
+    // Clicking the same planet again hides its message
+    if (messageBox.dataset.activePlanet === message) {
       messageBox.style.display = "none";
       messageBox.dataset.activePlanet = "";
-      return;
+    } else {
+      messageBox.textContent = message;
+      messageBox.dataset.activePlanet = message;
+      messageBox.style.display = "block";
     }
-
-    // Show or switch message
-    messageBox.textContent = message;
-    messageBox.dataset.activePlanet = message;
-    messageBox.style.display = "block";
   });
 });
-
