@@ -1169,6 +1169,7 @@ console.log("Interactive galaxy loaded! ✨");
 
 
 
+
 /* PLANET SECRET MESSAGES */
 
 document.querySelectorAll(".planet").forEach(function(planet) {
@@ -1177,13 +1178,21 @@ document.querySelectorAll(".planet").forEach(function(planet) {
     event.stopPropagation();
 
     const messageBox = document.getElementById("planetMessage");
+    if (!messageBox) return;
 
-    if (!messageBox) {
-      console.error("Planet message box not found!");
+    // Clicking the same planet again hides the message
+    if (
+      messageBox.classList.contains("show") &&
+      messageBox.dataset.activePlanet === this.dataset.message
+    ) {
+      messageBox.classList.remove("show");
+      messageBox.dataset.activePlanet = "";
       return;
     }
 
+    // Show the selected planet's message
     messageBox.innerText = this.dataset.message;
+    messageBox.dataset.activePlanet = this.dataset.message;
     messageBox.classList.add("show");
   };
 });
