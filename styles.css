@@ -1229,6 +1229,16 @@ input:focus-visible {
   transform: translateX(-50%) translateY(0);
 }
 
+.galaxy-art {
+  position: relative;
+  overflow: visible;
+}
+
+.galaxy-hero {
+  position: relative;
+  overflow: hidden;
+}
+
 .galaxy-hint {
   position: absolute;
   bottom: 20px;
