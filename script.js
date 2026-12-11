@@ -1167,6 +1167,7 @@ if (galaxyStars && galaxyHero) {
 
 console.log("Interactive galaxy loaded! ✨");
 
+
 /* =====================================
    INTERACTIVE PLANET MESSAGES
 ===================================== */
@@ -1176,14 +1177,16 @@ const planetMessage = document.getElementById("planetMessage");
 
 planets.forEach(planet => {
   planet.addEventListener("click", function(event) {
+    event.preventDefault();
     event.stopPropagation();
 
-    if (!planetMessage) return;
+    const message = planet.getAttribute("data-message");
 
-    planetMessage.textContent = planet.dataset.message;
+    if (!planetMessage || !message) return;
+
+    planetMessage.textContent = message;
     planetMessage.classList.add("show");
 
-    // Highlight the planet that was clicked
     planets.forEach(p => p.classList.remove("planet-selected"));
     planet.classList.add("planet-selected");
   });

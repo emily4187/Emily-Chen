@@ -1429,11 +1429,12 @@ input:focus-visible {
   z-index: 6;
 }
 
+
 .planet-message {
   position: absolute;
-  z-index: 7;
+  z-index: 10;
   left: 50%;
-  bottom: -55px;
+  bottom: 15px;
   transform: translateX(-50%) translateY(8px);
   width: 260px;
   padding: 12px 16px;
@@ -1445,11 +1446,13 @@ input:focus-visible {
   text-align: center;
   font-size: 0.85rem;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .planet-message.show {
   opacity: 1;
+  visibility: visible;
   transform: translateX(-50%) translateY(0);
 }
