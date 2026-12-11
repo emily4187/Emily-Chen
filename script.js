@@ -1042,7 +1042,11 @@ if (galaxyHero) {
 
     // Don't create bursts when clicking links or buttons
     if (event.target.closest("a, button")) return;
+    const wishCount = document.getElementById("wishCount");
 
+if (wishCount) {
+  wishCount.textContent = Number(wishCount.textContent) + 1;
+}
     const rect = galaxyHero.getBoundingClientRect();
 
     const x = event.clientX - rect.left;
@@ -1085,41 +1089,37 @@ if (galaxyMoon && moonMessage) {
 
 // 4. SHOOTING STARS
 
+
+/* =====================================
+   SHOOTING STARS
+===================================== */
+
 if (galaxyHero) {
   function createShootingStar() {
-    const shootingStar = document.createElement("span");
+    const star = document.createElement("span");
+    star.className = "shooting-star";
 
-    shootingStar.textContent = "✦";
-    shootingStar.style.position = "absolute";
-    shootingStar.style.left = Math.random() * 75 + "%";
-    shootingStar.style.top = Math.random() * 60 + "%";
-    shootingStar.style.color = "#c5a9ff";
-    shootingStar.style.fontSize = "20px";
-    shootingStar.style.pointerEvents = "none";
-    shootingStar.style.zIndex = "2";
-    shootingStar.style.textShadow = "0 0 12px #b99cff";
+    const startX = Math.random() * galaxyHero.clientWidth;
+    const startY = Math.random() * galaxyHero.clientHeight * 0.65;
 
-    galaxyHero.appendChild(shootingStar);
+    star.style.left = startX + "px";
+    star.style.top = startY + "px";
 
-    shootingStar.animate([
-      {
-        transform: "translate(0, 0) scale(1)",
-        opacity: 1
-      },
-      {
-        transform: "translate(150px, 100px) scale(0.2)",
-        opacity: 0
-      }
-    ], {
-      duration: 1100,
-      easing: "ease-out"
-    });
+    galaxyHero.appendChild(star);
 
-    setTimeout(() => shootingStar.remove(), 1200);
+    setTimeout(() => star.remove(), 1600);
   }
 
-  // Create a shooting star every few seconds
-  setInterval(createShootingStar, 4500);
+  function scheduleShootingStar() {
+    const delay = 3500 + Math.random() * 5000;
+
+    setTimeout(() => {
+      createShootingStar();
+      scheduleShootingStar();
+    }, delay);
+  }
+
+  scheduleShootingStar();
 }
 
 

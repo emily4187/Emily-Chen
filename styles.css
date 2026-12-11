@@ -1308,3 +1308,81 @@ input:focus-visible {
     white-space: nowrap;
   }
 }
+
+/* =====================================
+   GALAXY INTERACTIVE EXTRAS
+===================================== */
+
+.shooting-star {
+  position: absolute;
+  z-index: 4;
+  width: 110px;
+  height: 2px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff,
+    #c9a7ff
+  );
+  box-shadow: 0 0 10px #c9a7ff, 0 0 20px #b99cff;
+  transform: rotate(-35deg);
+  animation: shootingAcross 1.5s linear forwards;
+}
+
+@keyframes shootingAcross {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+  15% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(-350px, 220px) rotate(-35deg);
+  }
+}
+
+.galaxy-star {
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.planet {
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.planet:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 35px #c9a7ff;
+}
+
+.wish-counter {
+  position: absolute;
+  z-index: 5;
+  right: 20px;
+  bottom: 18px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+.wish-counter span {
+  color: var(--purple);
+  font-weight: 700;
+}
+
+.constellation-line {
+  position: absolute;
+  height: 2px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #d8c2ff, #ffffff);
+  box-shadow: 0 0 8px #c9a7ff;
+  pointer-events: none;
+  animation: lineAppear 0.4s ease forwards;
+}
+
+@keyframes lineAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
