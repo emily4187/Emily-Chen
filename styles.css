@@ -1071,3 +1071,202 @@ input:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================
+   INTERACTIVE GALAXY COVER
+===================================== */
+
+.galaxy-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(167,139,250,0.16), transparent 40%),
+    radial-gradient(ellipse at 15% 85%, rgba(244,181,208,0.15), transparent 40%),
+    var(--bg);
+}
+
+.galaxy-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.galaxy-star {
+  position: absolute;
+  color: var(--purple);
+  pointer-events: none;
+  animation: galaxyTwinkle var(--duration, 3s) ease-in-out infinite alternate;
+}
+
+@keyframes galaxyTwinkle {
+  from { opacity: 0.25; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.galaxy-art {
+  position: relative;
+  width: 330px;
+  height: 330px;
+  flex-shrink: 0;
+}
+
+.planet-orbit {
+  position: absolute;
+  border: 1px solid rgba(167,139,250,0.3);
+  border-radius: 50%;
+  animation: orbitSpin 18s linear infinite;
+}
+
+.orbit-one {
+  width: 250px;
+  height: 250px;
+}
+
+.orbit-two {
+  width: 320px;
+  height: 320px;
+  animation-direction: reverse;
+  animation-duration: 25s;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+.galaxy-moon {
+  position: relative;
+  z-index: 2;
+  border: none;
+  background: transparent;
+  font-size: 6rem;
+  cursor: pointer;
+  animation: moonFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(190,160,255,0.5));
+}
+
+@keyframes moonFloat {
+  50% { transform: translateY(-13px) rotate(8deg); }
+}
+
+.planet {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(167,139,250,0.3);
+  animation: planetFloat 5s ease-in-out infinite;
+}
+
+.planet-purple {
+  width: 45px;
+  height: 45px;
+  top: 20px;
+  right: 35px;
+  background: linear-gradient(135deg, #d7c3ff, #9876dc);
+  color: white;
+}
+
+.planet-pink {
+  width: 35px;
+  height: 35px;
+  bottom: 35px;
+  left: 30px;
+  background: linear-gradient(135deg, #ffd5e8, #e9a4ce);
+  color: white;
+  animation-delay: 1s;
+}
+
+.planet-blue {
+  width: 28px;
+  height: 28px;
+  top: 65px;
+  left: 25px;
+  background: linear-gradient(135deg, #c5e5ff, #82b6e8);
+  color: white;
+  animation-delay: 2s;
+}
+
+@keyframes planetFloat {
+  50% { transform: translateY(-12px); }
+}
+
+.galaxy-sparkle {
+  position: absolute;
+  color: var(--purple);
+  font-size: 1.7rem;
+  animation: galaxyTwinkle 2s ease-in-out infinite alternate;
+}
+
+.sparkle-one { top: 15%; left: 45%; }
+.sparkle-two { bottom: 15%; right: 20%; animation-delay: 0.7s; }
+.sparkle-three { top: 45%; right: 0; animation-delay: 1.2s; }
+
+.moon-message {
+  position: absolute;
+  z-index: 5;
+  bottom: -35px;
+  left: 50%;
+  width: 250px;
+  transform: translateX(-50%) translateY(10px);
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--card);
+  color: var(--purple-dark);
+  font-size: 0.85rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.moon-message.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.galaxy-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.galaxy-burst {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  color: var(--purple);
+  font-size: 1.3rem;
+  animation: burstAway 0.9s ease-out forwards;
+}
+
+@keyframes burstAway {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1.5);
+  }
+}
+
+@media (max-width: 650px) {
+  .galaxy-art {
+    transform: scale(0.8);
+    margin: -15px 0;
+  }
+
+  .galaxy-hint {
+    bottom: 10px;
+    white-space: nowrap;
+  }
+}

@@ -1006,3 +1006,147 @@ if ("IntersectionObserver" in window) {
 }
 
 console.log("Welcome to my little world! ✿");
+
+/* =====================================
+   INTERACTIVE GALAXY COVER
+===================================== */
+
+// 1. CREATE TWINKLING STARS
+
+const galaxyStars = document.getElementById("galaxyStars");
+
+if (galaxyStars) {
+  for (let i = 0; i < 90; i++) {
+    const star = document.createElement("span");
+
+    star.className = "galaxy-star";
+    star.textContent = Math.random() > 0.5 ? "✦" : "·";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (Math.random() * 12 + 5) + "px";
+    star.style.setProperty("--duration", (Math.random() * 3 + 2) + "s");
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    galaxyStars.appendChild(star);
+  }
+}
+
+
+// 2. CLICK ANYWHERE TO CREATE A STAR BURST
+
+const galaxyHero = document.querySelector(".galaxy-hero");
+
+if (galaxyHero) {
+  galaxyHero.addEventListener("click", function(event) {
+
+    // Don't create bursts when clicking links or buttons
+    if (event.target.closest("a, button")) return;
+
+    const rect = galaxyHero.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    for (let i = 0; i < 8; i++) {
+      const sparkle = document.createElement("span");
+
+      sparkle.className = "galaxy-burst";
+      sparkle.textContent = ["✦", "✧", "⋆", "·"][i % 4];
+
+      sparkle.style.left = x + "px";
+      sparkle.style.top = y + "px";
+
+      const angle = (Math.PI * 2 * i) / 8;
+      const distance = 35 + Math.random() * 30;
+
+      sparkle.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+      sparkle.style.setProperty("--dy", Math.sin(angle) * distance + "px");
+
+      galaxyHero.appendChild(sparkle);
+
+      setTimeout(() => sparkle.remove(), 1000);
+    }
+  });
+}
+
+
+// 3. CLICK THE MOON TO REVEAL A MESSAGE
+
+const galaxyMoon = document.getElementById("galaxyMoon");
+const moonMessage = document.getElementById("moonMessage");
+
+if (galaxyMoon && moonMessage) {
+  galaxyMoon.addEventListener("click", function() {
+    moonMessage.classList.toggle("show");
+  });
+}
+
+
+// 4. SHOOTING STARS
+
+if (galaxyHero) {
+  function createShootingStar() {
+    const shootingStar = document.createElement("span");
+
+    shootingStar.textContent = "✦";
+    shootingStar.style.position = "absolute";
+    shootingStar.style.left = Math.random() * 75 + "%";
+    shootingStar.style.top = Math.random() * 60 + "%";
+    shootingStar.style.color = "#c5a9ff";
+    shootingStar.style.fontSize = "20px";
+    shootingStar.style.pointerEvents = "none";
+    shootingStar.style.zIndex = "2";
+    shootingStar.style.textShadow = "0 0 12px #b99cff";
+
+    galaxyHero.appendChild(shootingStar);
+
+    shootingStar.animate([
+      {
+        transform: "translate(0, 0) scale(1)",
+        opacity: 1
+      },
+      {
+        transform: "translate(150px, 100px) scale(0.2)",
+        opacity: 0
+      }
+    ], {
+      duration: 1100,
+      easing: "ease-out"
+    });
+
+    setTimeout(() => shootingStar.remove(), 1200);
+  }
+
+  // Create a shooting star every few seconds
+  setInterval(createShootingStar, 4500);
+}
+
+
+// 5. STARS REACT TO YOUR MOUSE
+
+if (galaxyStars && galaxyHero) {
+  galaxyHero.addEventListener("mousemove", function(event) {
+    const rect = galaxyHero.getBoundingClientRect();
+
+    const mouseX = event.clientX - rect.left;
+    const mouseY = event.clientY - rect.top;
+
+    galaxyStars.querySelectorAll(".galaxy-star").forEach(star => {
+      const starX = parseFloat(star.style.left) / 100 * rect.width;
+      const starY = parseFloat(star.style.top) / 100 * rect.height;
+
+      const distance = Math.hypot(mouseX - starX, mouseY - starY);
+
+      if (distance < 100) {
+        star.style.color = "#e5b8ff";
+        star.style.textShadow = "0 0 12px #b99cff";
+      } else {
+        star.style.color = "";
+        star.style.textShadow = "";
+      }
+    });
+  });
+}
+
+console.log("Interactive galaxy loaded! ✨");
