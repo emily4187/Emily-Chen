@@ -1033,22 +1033,31 @@ if (galaxyStars) {
 }
 
 
-// 2. CLICK ANYWHERE TO CREATE A STAR BURST
+
+/* =====================================
+   CLICK TO MAKE A WISH
+===================================== */
 
 const galaxyHero = document.querySelector(".galaxy-hero");
+const wishCount = document.getElementById("wishCount");
+
+let totalWishes = 0;
 
 if (galaxyHero) {
   galaxyHero.addEventListener("click", function(event) {
 
-    // Don't create bursts when clicking links or buttons
+    // Ignore clicks on buttons and links
     if (event.target.closest("a, button")) return;
-    const wishCount = document.getElementById("wishCount");
 
-if (wishCount) {
-  wishCount.textContent = Number(wishCount.textContent) + 1;
-}
+    // Increase wish counter
+    totalWishes++;
+
+    if (wishCount) {
+      wishCount.textContent = totalWishes;
+    }
+
+    // Create a sparkle burst
     const rect = galaxyHero.getBoundingClientRect();
-
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
 
@@ -1064,8 +1073,15 @@ if (wishCount) {
       const angle = (Math.PI * 2 * i) / 8;
       const distance = 35 + Math.random() * 30;
 
-      sparkle.style.setProperty("--dx", Math.cos(angle) * distance + "px");
-      sparkle.style.setProperty("--dy", Math.sin(angle) * distance + "px");
+      sparkle.style.setProperty(
+        "--dx",
+        Math.cos(angle) * distance + "px"
+      );
+
+      sparkle.style.setProperty(
+        "--dy",
+        Math.sin(angle) * distance + "px"
+      );
 
       galaxyHero.appendChild(sparkle);
 

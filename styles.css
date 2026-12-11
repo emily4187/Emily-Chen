@@ -1386,3 +1386,36 @@ input:focus-visible {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Center the wish counter and hint */
+
+.galaxy-bottom {
+  position: absolute;
+  z-index: 5;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  pointer-events: none;
+}
+
+.galaxy-bottom .wish-counter,
+.galaxy-bottom .galaxy-hint {
+  position: static;
+  margin: 0;
+  transform: none;
+  white-space: nowrap;
+}
+
+.galaxy-bottom .wish-counter {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.galaxy-bottom .galaxy-hint {
+  font-size: 0.8rem;
+}
