@@ -1170,29 +1170,33 @@ console.log("Interactive galaxy loaded! ✨");
 
 
 
+
 /* PLANET SECRET MESSAGES */
 
-document.querySelectorAll(".planet").forEach(function(planet) {
-  planet.onclick = function(event) {
+const allPlanets = document.querySelectorAll(".planet");
+const messageBox = document.getElementById("planetMessage");
+
+allPlanets.forEach((planet) => {
+  planet.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
 
-    const messageBox = document.getElementById("planetMessage");
-    if (!messageBox) return;
+    const message = planet.dataset.message;
 
-    // Clicking the same planet again hides the message
+    // Same planet clicked twice: hide message
     if (
-      messageBox.classList.contains("show") &&
-      messageBox.dataset.activePlanet === this.dataset.message
+      messageBox.style.display === "block" &&
+      messageBox.dataset.activePlanet === message
     ) {
-      messageBox.classList.remove("show");
+      messageBox.style.display = "none";
       messageBox.dataset.activePlanet = "";
       return;
     }
 
-    // Show the selected planet's message
-    messageBox.innerText = this.dataset.message;
-    messageBox.dataset.activePlanet = this.dataset.message;
-    messageBox.classList.add("show");
-  };
+    // Show or switch message
+    messageBox.textContent = message;
+    messageBox.dataset.activePlanet = message;
+    messageBox.style.display = "block";
+  });
 });
+
