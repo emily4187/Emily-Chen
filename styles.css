@@ -1090,8 +1090,9 @@ input:focus-visible {
 .galaxy-stars {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .galaxy-star {
@@ -1256,6 +1257,33 @@ input:focus-visible {
   color: var(--purple);
   font-size: 1.3rem;
   animation: burstAway 0.9s ease-out forwards;
+}
+
+/* Fix galaxy layering */
+
+.galaxy-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.galaxy-hero > .hero-content,
+.galaxy-hero > .hero-art {
+  position: relative;
+  z-index: 2;
+}
+
+.galaxy-hero > .galaxy-hint {
+  z-index: 3;
+}
+
+.galaxy-hero .galaxy-stars {
+  z-index: 1;
+}
+
+.galaxy-art {
+  position: relative;
+  z-index: 2;
 }
 
 @keyframes burstAway {
