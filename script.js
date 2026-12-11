@@ -1168,26 +1168,22 @@ if (galaxyStars && galaxyHero) {
 console.log("Interactive galaxy loaded! ✨");
 
 
-/* =====================================
-   INTERACTIVE PLANET MESSAGES
-===================================== */
 
-const planets = document.querySelectorAll(".planet");
-const planetMessage = document.getElementById("planetMessage");
+/* PLANET SECRET MESSAGES */
 
-planets.forEach(planet => {
-  planet.addEventListener("click", function(event) {
+document.querySelectorAll(".planet").forEach(function(planet) {
+  planet.onclick = function(event) {
     event.preventDefault();
     event.stopPropagation();
 
-    const message = planet.getAttribute("data-message");
+    const messageBox = document.getElementById("planetMessage");
 
-    if (!planetMessage || !message) return;
+    if (!messageBox) {
+      console.error("Planet message box not found!");
+      return;
+    }
 
-    planetMessage.textContent = message;
-    planetMessage.classList.add("show");
-
-    planets.forEach(p => p.classList.remove("planet-selected"));
-    planet.classList.add("planet-selected");
-  });
+    messageBox.innerText = this.dataset.message;
+    messageBox.classList.add("show");
+  };
 });
