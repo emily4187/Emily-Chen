@@ -1419,3 +1419,37 @@ input:focus-visible {
 .galaxy-bottom .galaxy-hint {
   font-size: 0.8rem;
 }
+
+/* Interactive planet messages */
+
+.planet {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  z-index: 6;
+}
+
+.planet-message {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  bottom: -55px;
+  transform: translateX(-50%) translateY(8px);
+  width: 260px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--purple-dark);
+  box-shadow: var(--shadow);
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+.planet-message.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
